@@ -1,4 +1,4 @@
-# civedu-bourse-excellence<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -9,36 +9,44 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f4fbff;
+    background-color: #f5fcff;
 }
 
 header {
-    background-color: #87CEEB;
+    background-color: #87CEFA;
     color: white;
     padding: 20px;
     text-align: center;
 }
 
+header img {
+    width: 120px;
+}
+
 nav {
-    background-color: white;
+    background: white;
     padding: 15px;
     text-align: center;
 }
 
 nav a {
-    text-decoration: none;
     margin: 15px;
+    text-decoration: none;
     color: #0077b6;
     font-weight: bold;
 }
 
-.container {
-    padding: 40px;
+.section {
+    padding: 50px 20px;
     text-align: center;
 }
 
+.blue-section {
+    background-color: #e6f7ff;
+}
+
 button {
-    background-color: #87CEEB;
+    background-color: #87CEFA;
     border: none;
     padding: 12px 25px;
     color: white;
@@ -51,36 +59,29 @@ button:hover {
     background-color: #00b4d8;
 }
 
-.login-box {
-    background-color: white;
-    width: 300px;
-    margin: auto;
-    padding: 30px;
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 500px;
     border-radius: 10px;
     box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
 }
 
-input {
-    width: 100%;
+input, textarea {
+    width: 90%;
     padding: 10px;
     margin: 10px 0;
-    border: 1px solid #87CEEB;
+    border: 1px solid #87CEFA;
     border-radius: 5px;
 }
 
-.dashboard {
-    display: none;
-    background-color: white;
-    margin: 40px;
-    padding: 30px;
-    border-radius: 10px;
-}
-
-.card {
-    background-color: #e0f7ff;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 8px;
+footer {
+    background-color: #87CEFA;
+    color: white;
+    text-align: center;
+    padding: 15px;
 }
 </style>
 </head>
@@ -88,83 +89,54 @@ input {
 <body>
 
 <header>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Compassion_International_logo.svg/512px-Compassion_International_logo.svg.png" alt="Compassion Logo">
 <h1>CIVEDU Bourse Excellence</h1>
-<p>Plateforme Officielle des Boursiers</p>
+<p>Plateforme des Boursiers Haïtiens</p>
 </header>
 
 <nav>
-<a href="#" onclick="showHome()">Accueil</a>
-<a href="#" onclick="showLogin()">Connexion</a>
+<a href="#visiteurs">Visiteurs</a>
+<a href="#boursiers">Boursiers</a>
+<a href="#candidature">Candidature</a>
 </nav>
 
-<div class="container" id="home">
-<h2>Bienvenue sur la plateforme des boursiers</h2>
-<p>Suivez votre dossier, consultez vos paiements et regardez les vidéos d'information.</p>
-<button onclick="showLogin()">Se connecter</button>
-</div>
+<section class="section" id="visiteurs">
+<h2>Espace Visiteurs</h2>
+<p>Soutenez plus de 1000 boursiers haïtiens dans leur parcours académique.</p>
+<button onclick="alert('Module de don à connecter plus tard')">
+Faites un don aujourd'hui 💙
+</button>
+</section>
 
-<div class="container" id="login" style="display:none;">
-<div class="login-box">
-<h2>Connexion</h2>
-<input type="email" placeholder="Email">
-<input type="password" placeholder="Mot de passe">
-<button onclick="showDashboard()">Se connecter</button>
-</div>
-</div>
-
-<div class="dashboard" id="dashboard">
-<h2>Tableau de Bord Boursier</h2>
+<section class="section blue-section" id="boursiers">
+<h2>Plus de 1000 Boursiers Haïtiens</h2>
 
 <div class="card">
-<strong>Nom :</strong> KOUASSI Jean
+<h3>Espace Boursier</h3>
+<p>Connectez-vous pour suivre votre dossier et vos paiements.</p>
+<button onclick="alert('Page de connexion à créer')">Connexion</button>
 </div>
+
+</section>
+
+<section class="section" id="candidature">
+<h2>Postuler pour une Bourse</h2>
 
 <div class="card">
-<strong>Université :</strong> Université Nationale
+<form>
+<input type="text" placeholder="Nom complet" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Université" required>
+<textarea placeholder="Motivation"></textarea>
+<button type="submit">Envoyer la candidature</button>
+</form>
 </div>
 
-<div class="card">
-<strong>Statut :</strong> Validé
-</div>
+</section>
 
-<div class="card">
-<strong>Montant de la bourse :</strong> 500 000 FCFA
-</div>
-
-<div class="card">
-<strong>Vidéo d'information :</strong><br><br>
-<iframe width="100%" height="200" 
-src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-frameborder="0" allowfullscreen>
-</iframe>
-</div>
-
-<button onclick="logout()">Se déconnecter</button>
-</div>
-
-<script>
-function showHome() {
-    document.getElementById("home").style.display = "block";
-    document.getElementById("login").style.display = "none";
-    document.getElementById("dashboard").style.display = "none";
-}
-
-function showLogin() {
-    document.getElementById("home").style.display = "none";
-    document.getElementById("login").style.display = "block";
-    document.getElementById("dashboard").style.display = "none";
-}
-
-function showDashboard() {
-    document.getElementById("home").style.display = "none";
-    document.getElementById("login").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
-}
-
-function logout() {
-    showHome();
-}
-</script>
+<footer>
+© 2026 CIVEDU Bourse Excellence - Tous droits réservés
+</footer>
 
 </body>
 </html>
